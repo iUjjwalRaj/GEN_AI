@@ -1,0 +1,25 @@
+# Environment variables and secrets
+.env
+*.env
+!.env.example
+
+# macOS files
+.DS_Store
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+env/
+venv/
+ENV/
+
+# Logs and runtime outputs
+*.log
+*.jsonl
+tutor_log.jsonl
