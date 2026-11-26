@@ -34,10 +34,6 @@ GEN_AI/
 │   ├── northstar_employee_rulebook_sample.pdf  # Sample employee rulebook PDF
 │   └── chroma_db/                         # Persisted ChromaDB vector store for child chunk embeddings
 │
-├── assets/
-│   └── mahiru.jpg                         # Root UI avatar asset
-├── index.html                             # Root Three.js & glassmorphism web chat frontend
-├── server.py                              # Root FastAPI launcher (delegates to 002-15OCT2026/server.py)
 ├── .gitignore
 └── README.md
 ```
@@ -60,8 +56,8 @@ GEN_AI/
 - **Description**: End-to-end Retrieval-Augmented Generation (RAG) system built over the *Binary Trees Complete Course* curriculum, complete with a FastAPI backend and interactive web frontend:
   - **Document Ingestion (`ingest.py`)**: Uses LangChain's `PyPDFLoader` to parse the 105-page course, splits it into 500-character chunks (50 overlap) with `RecursiveCharacterTextSplitter`, embeds them using `models/gemini-embedding-001`, and persists them into a local `Chroma` vector database (`db/`).
   - **Interactive Q&A Chain (`ask.py`)**: Implements an interactive terminal RAG chain with LangChain Expression Language (LCEL), pulling the top 3 most relevant chunks and synthesizing grounded answers with `gemini-3.5-flash`.
-  - **FastAPI Web Service (`server.py` / root `server.py`)**: Wraps the RAG chain into an HTTP API with per-session conversation memory (`RunnableWithMessageHistory`) and CORS enabled for browser frontends. Exposes `GET /` (health check), `POST /ask`, `GET /ask`, and `POST /reset`.
-  - **Web Chat Frontend (`index.html`, `assets/mahiru.jpg`)**: Interactive Three.js animated particle background and glassmorphism chat interface (available in both `002-15OCT2026/` and the repository root) connected to `http://localhost:8000/ask`.
+  - **FastAPI Web Service (`server.py`)**: Wraps the RAG chain into an HTTP API with per-session conversation memory (`RunnableWithMessageHistory`) and CORS enabled for browser frontends. Exposes `GET /` (health check), `POST /ask`, `GET /ask`, and `POST /reset`.
+  - **Web Chat Frontend (`index.html`, `assets/mahiru.jpg`)**: Interactive Three.js animated particle background and glassmorphism chat interface inside `002-15OCT2026/` connected to `http://localhost:8000/ask`.
 - **Run**:
   ```bash
   cd 002-15OCT2026
@@ -74,12 +70,10 @@ GEN_AI/
 
   # Step 3: Run the FastAPI web server for frontend clients
   python3 server.py
-  # Or from the repository root:
-  # python3 server.py
   # Or with Uvicorn:
   # uvicorn server:app --reload --port 8000
 
-  # Step 4: Open index.html in your browser to chat with the RAG backend
+  # Step 4: Open 002-15OCT2026/index.html in your browser to chat with the RAG backend
   ```
 
 ---
