@@ -1,0 +1,116 @@
+[
+  {
+    "id": "Q01",
+    "question": "My CNC spindle is shaking and getting hot during high-speed runs. What vibration limits and cooling checks apply?",
+    "category": "terminology_gap",
+    "expected_sources": [
+      {"source_file": "APEX-SOP-101_CNC_Spindle_Maintenance.pdf", "page_number": 1},
+      {"source_file": "APEX-SOP-101_CNC_Spindle_Maintenance.pdf", "page_number": 3}
+    ],
+    "reference_facts": "Acceptable vibration <= 1.8 mm/s RMS, warning 2.5 mm/s, critical shutdown 4.5 mm/s; bearing temp alarm 55 C, trip 62 C; check chiller flow >= 14 L/min and air-oil mist injector."
+  },
+  {
+    "id": "Q02",
+    "question": "What is the minimum acceptable HSK-A63 drawbar clamping force and what should be inspected if it drops below spec?",
+    "category": "exact_spec",
+    "expected_sources": [
+      {"source_file": "APEX-SOP-101_CNC_Spindle_Maintenance.pdf", "page_number": 2}
+    ],
+    "reference_facts": "Minimum clamping force is 18.0 kN (nominal 22.0 kN); inspect the Belleville spring stack for fatigue."
+  },
+  {
+    "id": "Q03",
+    "question": "Why is the 400-ton hydraulic press failing to build full forming pressure and moving slowly?",
+    "category": "troubleshooting",
+    "expected_sources": [
+      {"source_file": "APEX-MAN-204_Hydraulic_Press_Troubleshooting.pdf", "page_number": 1},
+      {"source_file": "APEX-MAN-204_Hydraulic_Press_Troubleshooting.pdf", "page_number": 2}
+    ],
+    "reference_facts": "Main operating pressure is 24.5 MPa; check proportional relief valve PRV-01 spool, axial piston pump case drain flow (> 8.0 L/min indicates wear vs <= 3.5 L/min normal), and pre-fill valve PFV-02 leakage."
+  },
+  {
+    "id": "Q04",
+    "question": "What gas and pressure should be used to pre-charge the hydraulic press accumulators, and how often?",
+    "category": "exact_spec",
+    "expected_sources": [
+      {"source_file": "APEX-MAN-204_Hydraulic_Press_Troubleshooting.pdf", "page_number": 3}
+    ],
+    "reference_facts": "Use dry industrial nitrogen (N2, 99.9% purity) at 11.0 MPa (at 20 C) with hydraulic side at 0 MPa, checked every 90 days."
+  },
+  {
+    "id": "Q05",
+    "question": "What are the exact six steps to safely isolate energy before servicing a machine, including electrical verification?",
+    "category": "safety_procedure",
+    "expected_sources": [
+      {"source_file": "APEX-SAF-309_Lockout_Tagout_Safety_Protocol.pdf", "page_number": 2}
+    ],
+    "reference_facts": "1. Preparation, 2. Shutdown (normal HMI/PLC stop, not E-Stop alone), 3. Isolation, 4. Lock & Tag, 5. Stored Energy Release (wait 5 min for VFD DC bus < 50 VDC), 6. Verification (try-out and Live-Dead-Live 0 VAC check with CAT IV 600V multimeter)."
+  },
+  {
+    "id": "Q06",
+    "question": "What PPE is required when working inside a 480V panel with incident energy at or above 8 cal/cm2?",
+    "category": "safety_ppe",
+    "expected_sources": [
+      {"source_file": "APEX-SAF-309_Lockout_Tagout_Safety_Protocol.pdf", "page_number": 3}
+    ],
+    "reference_facts": "FR arc-rated coverall (min 12 cal/cm2), arc-rated face shield with balaclava, Class 00 voltage-rated rubber insulating gloves with leather protectors, safety glasses; restricted approach boundary 0.30 m (12 inches)."
+  },
+  {
+    "id": "Q07",
+    "question": "Our robotic MIG welds have gas holes and lots of spatter. What parameters and parts should technicians check?",
+    "category": "terminology_gap",
+    "expected_sources": [
+      {"source_file": "APEX-QLT-412_Robotic_Welding_Quality_Control.pdf", "page_number": 1},
+      {"source_file": "APEX-QLT-412_Robotic_Welding_Quality_Control.pdf", "page_number": 2}
+    ],
+    "reference_facts": "Porosity: verify 82% Ar / 18% CO2 shielding gas at 18 L/min at nozzle (< 14 L/min causes porosity), clean diffuser, check draft > 1.5 m/s. Spatter: replace CuCrZr contact tip if bore > 1.45 mm or every 400 arc-on minutes, check wire liner."
+  },
+  {
+    "id": "Q08",
+    "question": "How often is ultrasonic testing performed on robotic chassis welds and what happens if a lot fails?",
+    "category": "quality_compliance",
+    "expected_sources": [
+      {"source_file": "APEX-QLT-412_Robotic_Welding_Quality_Control.pdf", "page_number": 3}
+    ],
+    "reference_facts": "UT or macro-etch performed every 250 assemblies (min 1.2 mm penetration); failing lots (> 2% porosity or low penetration) quarantined in Red Hold Cage and logged under NCR-412."
+  },
+  {
+    "id": "Q09",
+    "question": "The assembly conveyor drive tripped with fault E01 and E02 on different shifts. What do these mean and how do we safely reset E01?",
+    "category": "multi_aspect",
+    "expected_sources": [
+      {"source_file": "APEX-PLC-505_Conveyor_VFD_Fault_Codes.pdf", "page_number": 2},
+      {"source_file": "APEX-PLC-505_Conveyor_VFD_Fault_Codes.pdf", "page_number": 3}
+    ],
+    "reference_facts": "E01 is instantaneous overcurrent (> 42 A / 200% FLA); E02 is DC bus overvoltage (> 820 VDC). Wait 5 min for DC bus < 50 VDC per APEX-SAF-309, megger test motor (> 100 MOhm at 500 VDC), and never reset E01 more than twice without megger testing."
+  },
+  {
+    "id": "Q10",
+    "question": "What should conveyor belt deflection be during tensioning and what happens if take-up is uneven?",
+    "category": "maintenance_spec",
+    "expected_sources": [
+      {"source_file": "APEX-PLC-505_Conveyor_VFD_Fault_Codes.pdf", "page_number": 1},
+      {"source_file": "APEX-PLC-505_Conveyor_VFD_Fault_Codes.pdf", "page_number": 3}
+    ],
+    "reference_facts": "18 mm deflection at 100 N midpoint load; misaligned take-up causes edge tracking wear and elevated motor amps."
+  },
+  {
+    "id": "Q11",
+    "question": "How long must technicians wait after powering off a VFD before touching motor terminals, and what safety protocol governs this?",
+    "category": "cross_document",
+    "expected_sources": [
+      {"source_file": "APEX-SAF-309_Lockout_Tagout_Safety_Protocol.pdf", "page_number": 2},
+      {"source_file": "APEX-PLC-505_Conveyor_VFD_Fault_Codes.pdf", "page_number": 3}
+    ],
+    "reference_facts": "Wait minimum 5 minutes for DC bus capacitors to discharge below 50 VDC, following APEX-SAF-309 LOTO protocol."
+  },
+  {
+    "id": "Q12",
+    "question": "What are the hydraulic oil cleanliness target and temperature trip limits for the 400-ton press?",
+    "category": "exact_spec",
+    "expected_sources": [
+      {"source_file": "APEX-MAN-204_Hydraulic_Press_Troubleshooting.pdf", "page_number": 1}
+    ],
+    "reference_facts": "ISO VG 46 AW oil, ISO 4406 cleanliness 17/15/12 or cleaner, optimal temp 40-52 C, high-temp alarm 60 C, automatic pump trip 68 C."
+  }
+]
